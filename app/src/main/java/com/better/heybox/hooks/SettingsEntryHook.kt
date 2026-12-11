@@ -764,7 +764,9 @@ class SettingsEntryHook(private val module: MainModule) {
                         ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT
                     )
                 )
-                overlay.addView(wm)
+                // change start: disable settings page watermark
+                // overlay.addView(wm)
+                // change end
             }
             attachEmbeddedPanel(activity, overlay, onBack)
         } catch (t: Throwable) {
