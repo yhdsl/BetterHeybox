@@ -50,7 +50,9 @@ class GeneralHook(private val module: MainModule) {
                     ForegroundTracker.onActivityResumed(activity)
                     com.better.heybox.SessionGuard.heartbeat()
                     val decor: View = activity.window.decorView
-                    decor.postDelayed({ showVersionNotice(activity, cl) }, 600L)
+                    // change start: disable Heybox version mismatch notice
+                    // decor.postDelayed({ showVersionNotice(activity, cl) }, 600L)
+                    // change end
                 }
                 result
             }
