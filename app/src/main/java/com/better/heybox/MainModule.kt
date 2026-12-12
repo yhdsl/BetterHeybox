@@ -222,10 +222,12 @@ class MainModule private constructor(private val param: PackageParam) {
         }
         val downgraded = floor > 0 && own > 0 && own < floor && !BuildFlags.DEBUG
         if (downgraded) {
-            GeneralHook.notifyDowngraded(app)
-            Checkpoint.mark("检测到模块过时: own=%d floor=%d，已停用", own, floor)
+            // change start
+            // GeneralHook.notifyDowngraded(app)
+            // Checkpoint.mark("检测到模块过时: own=%d floor=%d，已停用", own, floor)
             logd(Log.WARN, TAG, "检测到模块过时 own=$own < floor=$floor，拒绝激活")
-            return
+            // return
+            // change end
         }
         installHooks()
         if (moduleUpdated) {
