@@ -37,11 +37,12 @@
 | 分类 | 包含设置 |
 | --- | --- |
 | 广告与内容过滤 | 广告过滤、发帖过滤、评论过滤、搜索 / 游戏库页面精简、分享净化 |
-| 界面与外观 | 液态玻璃底栏、底部导航栏隐藏、消息红点、实验性功能 |
+| 界面与外观 | 底栏样式（原版 / 液态玻璃 / MIUIX）、底部导航栏隐藏、消息红点、我的页精简、实验性功能 |
 | 浏览与下载 | 解除复制、评论交互、图片缓存、截图、分享卡美化、表情包导出、网页、视频下载 |
 | 动态推送 | 关注对象 / 话题 / 关键词、抓取范围、提醒方式、第三方推送、测试与调试 |
 | 每日任务 | 自动完成分享任务、限时任务 |
-| 通用与备份 | 通知权限、屏蔽更新、日志、配置备份、关于 |
+| 通用与备份 | 通知权限、屏蔽更新、日志、配置备份 |
+| 关于 | 版本与仓库、开源组件、贡献者、Issue 致谢 |
 
 ### 广告过滤
 
@@ -98,6 +99,7 @@
 | 功能 | 说明 |
 |------|------|
 | 液态玻璃底栏 | 实时折射 / 色散玻璃底栏，水滴选中动画、沉浸式小白条；底栏玻璃与文字默认跟随小黑盒深浅色模式，也可改为按背景亮度反色；长按首页标题栏右上角图标或设置页「通用设置」行打开调节面板（深浅色跟随 / 底色 / 不透明度 / 高度 / 距底偏移 / 宽度 / Tab 宽度 / 形态）；Android 12 及以下回退毛玻璃 |
+| 底栏样式 | 原版 / 液态玻璃 / MIUIX 磨砂|
 | 液态玻璃提供方 | 与独立的「小黑盒液态玻璃」模块共存时可选由谁提供，避免两条玻璃叠加 |
 | 底部导航栏隐藏 | 隐藏底栏 tab 项（需重启小黑盒）；剩余 tab 自动等分，选中项被隐藏时自动切换 |
 | 屏蔽双列信息流 | 实验性；在符合版本条件的宿主中尝试恢复单列 |
@@ -114,6 +116,24 @@
 | 隐藏红数字的入口 | 勾选只隐藏右侧红色数字的入口，默认「活动消息」「官方消息」；候选来自匹配的入口行 |
 | 完整隐藏的入口 | 勾选整行从消息列表移除的入口，默认不隐藏任何入口 |
 | 诊断：消息红点状态 | 开关 / 挂点 / 两个勾选集 / 已观察到的入口标题 |
+
+### 我的页精简
+
+开关在「界面与外观」的「我的页精简」里，默认全部关闭、切换即时生效：
+
+| 开关 | 隐藏内容 |
+|------|----------|
+| 隐藏「我的任务」 | 快捷入口最左侧的任务入口 |
+| 隐藏「小程序」 | 快捷入口中间的小程序入口 |
+| 隐藏「黑盒商城」 | 快捷入口最右侧的商城入口 |
+| 隐藏游戏平台卡 | 平台切换与游戏封面横滑区 |
+| 隐藏 Steam 绑定卡 | 「点击绑定 Steam 账号」整块卡片 |
+| 隐藏心愿单 / 我的评分 | 列表切换、平台筛选与游戏列表 |
+| 隐藏头部统计 | 关注、粉丝、收藏、历史浏览数字 |
+| 隐藏头部杂项 | 等级、个人成就、个性签名与背景图 |
+
+- 只作用于「我的」页的「数据」tab，动态 tab 不受影响
+- 关闭开关会立刻恢复对应组件，无需重启
 
 ### 帖子增强
 
@@ -346,6 +366,29 @@ app/src/main/
 - [HeyBox-LiquidGlass](https://github.com/sjtt2/HeyBox-LiquidGlass) — 液态玻璃底栏移植来源
 - [QEA0-Liquid-Glass-Android](https://github.com/QWEA0/Liquid-Glass-Android) — MIT，液态玻璃渲染器
 - [AndroidLiquidGlassView](https://github.com/QmDeve/AndroidLiquidGlassView) — MIT，QmDeve，AGSL shader 与 GPU 渲染路径
+- [KavaRef](https://github.com/HighCapable/KavaRef) — Apache-2.0，Kotlin 反射与类查找封装
+- [libxposed service](https://github.com/libxposed/service) — Apache-2.0，模块服务与运行时接口
+- [ZXing](https://github.com/zxing/zxing) — Apache-2.0，二维码 / 一维码解析
+- [Stack Blur](https://github.com/kikoso/android-stackblur) — MIT，磨砂底栏使用的快速模糊算法
+
+### 贡献者
+
+感谢为本项目贡献代码、移植与设计的朋友：
+
+| 贡献者 | 贡献 |
+| --- | --- |
+| [@Mrmiaomrzh](https://github.com/Mrmiaomrzh) | 项目作者与维护者 |
+| [@Memories-white](https://github.com/Memories-white) | **MIUIX 磨砂底栏**（Java 分支 `b7e6b18`）；本仓库为其 Kotlin 化移植版本 |
+| [@258a](https://github.com/258a) | 复用小黑盒原生 UI 的嵌入式设置入口与面板（PR #2） |
+| 来自 BetterHeybox Chat 的 光遇 | 自定义时间显示 |
+
+### Issue 致谢
+
+感谢以下用户通过 issue 反馈问题、提出建议（按反馈数量排序）：
+
+`kapibala4949`、`CoconutOvO`、`Tom-4545a`、`KingProphild`、`xyty84`、`2315506431`、
+`vertias6`、`kuilei0926`、`UltraURS`、`RMIOO1`、`HopStar530`、`BX-NL`、
+`weimak3r`、`nothingshiru`、`YGrious`、`HONG-QPeng`、`XianYeI`、`rico-chen`。
 
 ## 灵感来源
 

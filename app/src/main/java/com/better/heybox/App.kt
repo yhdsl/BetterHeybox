@@ -66,6 +66,14 @@ class App : Application(), XposedServiceHelper.OnServiceListener {
     const val KEY_GAME_LIB_HIDE_TYPES = "game_lib_hide_types"
     const val KEY_GAME_LIB_HIDE_ENTRIES = "game_lib_hide_entries"
     const val KEY_GAME_LIB_HIDE_SECTION_NAMES = "game_lib_hide_section_names"
+    const val KEY_ME_HIDE_TASK = "me_hide_task"
+    const val KEY_ME_HIDE_MINIPROGRAM = "me_hide_miniprogram"
+    const val KEY_ME_HIDE_MALL = "me_hide_mall"
+    const val KEY_ME_HIDE_GAME_CARD = "me_hide_game_card"
+    const val KEY_ME_HIDE_BIND = "me_hide_bind"
+    const val KEY_ME_HIDE_WISHLIST = "me_hide_wishlist"
+    const val KEY_ME_HIDE_STATS = "me_hide_stats"
+    const val KEY_ME_HIDE_HEAD = "me_hide_head"
     const val KEY_BLOCK_UPDATE = "block_update"
     const val KEY_SYSTEM_SHARE = "system_share"
     const val KEY_DAILY_TASK_ENABLED = "daily_task_enabled"
@@ -154,6 +162,7 @@ class App : Application(), XposedServiceHelper.OnServiceListener {
     const val KEY_GLASS_SEARCH_IN_BAR = "glass_search_in_bar"
 
     const val KEY_GLASS_PROVIDER = "glass_provider"
+    const val KEY_MIUIX_BOTTOM_BAR = "miuix_bottom_bar"
     const val KEY_SINGLE_COLUMN_FEED = "single_column_feed"
     const val KEY_POST_MIN_LEVEL = "post_min_level"
     const val KEY_POST_MIN_LIKE = "post_min_like"
@@ -290,6 +299,14 @@ class App : Application(), XposedServiceHelper.OnServiceListener {
             KEY_GAME_LIB_HIDE_BANNER to false,
             KEY_GAME_LIB_HIDE_MENU to false,
             KEY_GAME_LIB_HIDE_SECTIONS to false,
+            KEY_ME_HIDE_TASK to false,
+            KEY_ME_HIDE_MINIPROGRAM to false,
+            KEY_ME_HIDE_MALL to false,
+            KEY_ME_HIDE_GAME_CARD to false,
+            KEY_ME_HIDE_BIND to false,
+            KEY_ME_HIDE_WISHLIST to false,
+            KEY_ME_HIDE_STATS to false,
+            KEY_ME_HIDE_HEAD to false,
             KEY_SYSTEM_SHARE to true,
             KEY_VIDEO_DOWNLOAD to true,
             KEY_VIDEO_TO_MP4 to true,
@@ -335,6 +352,7 @@ class App : Application(), XposedServiceHelper.OnServiceListener {
             KEY_GLASS_ADAPTIVE to true,
             KEY_GLASS_FIT_TABS to false,
             KEY_GLASS_SEARCH_IN_BAR to false,
+            KEY_MIUIX_BOTTOM_BAR to false,
             KEY_SINGLE_COLUMN_FEED to false,
             KEY_POST_AI_ENABLED to false,
             KEY_POST_NO_LEVEL to false,

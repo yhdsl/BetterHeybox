@@ -33,6 +33,7 @@ import com.better.heybox.hooks.PostImageSaveButtonHook
 import com.better.heybox.hooks.PostShareImageSaveHook
 import com.better.heybox.hooks.LiquidGlassBottomBarHook
 import com.better.heybox.hooks.MessageRedDotHook
+import com.better.heybox.hooks.MePageCleanHook
 import com.better.heybox.hooks.MyTaskHook
 import com.better.heybox.hooks.PostDetailCleanHook
 import com.better.heybox.hooks.PostFilterHook
@@ -291,7 +292,7 @@ class MainModule private constructor(private val param: PackageParam) {
         registerHook("底部导航", BottomTabHook(this)::install, cl,
             App.KEY_HIDE_TAB_HOME, App.KEY_HIDE_TAB_HOT, App.KEY_HIDE_TAB_GAME, App.KEY_HIDE_ADD)
         registerHook("液态玻璃底栏", LiquidGlassBottomBarHook(this)::install, cl,
-            App.KEY_LIQUID_GLASS, App.KEY_GLASS_IMMERSIVE)
+            App.KEY_LIQUID_GLASS, App.KEY_GLASS_IMMERSIVE, App.KEY_MIUIX_BOTTOM_BAR)
         registerHook("推广贴", PromotePostHook(this)::install, cl, App.KEY_PROMOTE_AD)
         registerHook("首页广告横幅", FeedBannerHook(this)::install, cl, App.KEY_PROMOTE_AD)
         registerHook("发帖过滤", postFilter::install, cl,
@@ -309,6 +310,10 @@ class MainModule private constructor(private val param: PackageParam) {
             App.KEY_SEARCH_HIDE_BANNER, App.KEY_SEARCH_HIDE_DISCOVER, App.KEY_SEARCH_HIDE_HOT_RANK)
         registerHook("游戏库精简", GameLibraryCleanHook(this)::install, cl,
             App.KEY_GAME_LIB_HIDE_BANNER, App.KEY_GAME_LIB_HIDE_MENU, App.KEY_GAME_LIB_HIDE_SECTIONS)
+        registerHook("我的页精简", MePageCleanHook(this)::install, cl,
+            App.KEY_ME_HIDE_TASK, App.KEY_ME_HIDE_MINIPROGRAM, App.KEY_ME_HIDE_MALL,
+            App.KEY_ME_HIDE_GAME_CARD, App.KEY_ME_HIDE_BIND,
+            App.KEY_ME_HIDE_WISHLIST, App.KEY_ME_HIDE_STATS, App.KEY_ME_HIDE_HEAD)
         registerHook("帖子详情精简", PostDetailCleanHook(this)::install, cl,
             App.KEY_POST_DETAIL_CLEAN, App.KEY_POST_DETAIL_TOPIC_NO_CLICK, App.KEY_POST_DETAIL_TOPIC_HIDE,
             App.KEY_POST_DETAIL_HIDE_IDS)
